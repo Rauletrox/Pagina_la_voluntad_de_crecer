@@ -1,0 +1,1 @@
+{"name":"la-voluntad-de-vencer","type":"module","private":true,"scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^6.4.8","gsap":"^3.15.1","typescript":"^5.9.3"}}

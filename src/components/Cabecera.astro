@@ -1,0 +1,10 @@
+---
+import {getImage} from "astro:assets";
+import original0 from "../../img/logotipo_circular.png";
+const foto0 = await getImage({src: original0, width: Math.min(160,original0.width),format:"webp",quality:88});
+---
+<header id="inicio">
+<a class="brand" href="#inicio"><img src={foto0.src} alt=""><span>La voluntad de <b>Vencer</b></span></a>
+<nav><a href="#metodo">Combat Mindset</a><a href="#servicios">Programa</a><a href="#marti">Sobre Marti</a></nav>
+<a class="btn" href="#contacto">Hablemos <i>↗</i></a>
+</header>

@@ -1,0 +1,42 @@
+---
+import "../styles/global.css";
+import Cabecera from "../components/Cabecera.astro";
+import Portada from "../components/Portada.astro";
+import Metodo from "../components/Metodo.astro";
+import Programa from "../components/Programa.astro";
+import Perfil from "../components/Perfil.astro";
+import Contacto from "../components/Contacto.astro";
+import Pie from "../components/Pie.astro";
+---
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>La Voluntad de Vencer · Marti Sepúlveda Olivares</title>
+<meta name="description" content="Coaching de alto rendimiento con Marti Sepúlveda Olivares. Conoce el programa presencial de liderazgo y gestión del estrés para líderes y supervisores."/>
+</head>
+<body>
+<Cabecera />
+<main>
+<Portada />
+<Metodo />
+<Programa />
+<Perfil />
+<Contacto />
+</main>
+<Pie />
+<script>
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+gsap.registerPlugin(ScrollTrigger);
+gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+  gsap.from(".word", {clipPath:"inset(0 100% 0 0)", duration:0.75, ease:"power2.out"});
+  document.querySelectorAll("section h2").forEach(title => {
+    gsap.from(title, {y:18, duration:0.55, scrollTrigger:{trigger:title,start:"top 95%",once:true}});
+  });
+  document.querySelectorAll("details").forEach(item => item.addEventListener("toggle", () => ScrollTrigger.refresh()));
+});
+</script>
+</body>
+</html>

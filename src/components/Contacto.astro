@@ -1,0 +1,36 @@
+---
+import {getImage} from "astro:assets";
+import original0 from "../../img/marti_sepulveda.jpeg";
+const foto0 = await getImage({src: original0, width: Math.min(180,original0.width),format:"webp",quality:88});
+const numero = (import.meta.env.PUBLIC_WHATSAPP ?? "56942324435").replace(/[ +()-]/g, "");
+const mensaje = "Hola, Marti. Me gustaría saber más sobre el programa de liderazgo y gestión del estrés.";
+const enlace = /^[1-9]\d{7,14}$/.test(numero)
+  ? `https://wa.me/${numero}?text=${encodeURIComponent(mensaje)}`
+  : undefined;
+---
+<section id="contacto" class="split"><div><div class="tag">Contacto</div><h2>Hablemos</h2><img src={foto0.src} alt=""><p>Cuéntale a Marti qué desafío enfrentas y si buscas apoyo para ti o para tu equipo.</p>
+<a class="btn whatsapp" href={enlace} aria-disabled={!enlace} target="_blank" rel="noopener noreferrer">
+  <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M3 21l1.3-4.6a9.4 9.4 0 1 1 3.5 3.5Z"/>
+    <path fill="currentColor" stroke="none" d="M8 6.8q-2 1.6-.5 4.5 2 4 6.6 5.6 3 .8 3.5-2.4l-3-1.5-1.3 1.4q-2.3-1-3.6-3.4l1.1-1.4-1.3-2.8Z"/>
+  </svg>
+  Escribir por WhatsApp
+</a>
+{!enlace && <small>WhatsApp pendiente de configuración.</small>}
+</div>
+<form><label>Nombre<input required autocomplete="name"></label><label>Correo electrónico<input required type="email" autocomplete="email"></label><label>Tu consulta<textarea required rows="4"></textarea></label>
+<button>Revisar consulta ↗</button><small>Maqueta de prueba. Los datos no se envían ni se guardan.</small><output aria-live="polite"></output></form></section>
+<script>
+ const form = document.querySelector('form');
+ form?.addEventListener('submit', event => {
+   event.preventDefault();
+   const fields = form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input,textarea');
+   form.querySelector('output')!.innerText = ['Vista previa de tu consulta', ...Array.from(fields, field => field.value)].join('\n');
+ });
+</script>
+
+<style>
+.whatsapp{background:#25d366;color:#08190e;gap:12px}
+.whatsapp[href]:hover{background:#62e692}
+.whatsapp[aria-disabled="true"]{cursor:default;background:#a2c3ab}
+</style>

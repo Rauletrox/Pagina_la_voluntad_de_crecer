@@ -1,0 +1,23 @@
+---
+import {getImage} from "astro:assets";
+import original0 from "../../img/capacitacion_technosteel.jpeg";
+const foto0 = await getImage({src: original0, width: Math.min(1800,original0.width),format:"webp",quality:88});
+---
+<section class="split" id="servicios">
+<div><div class="tag">Programa para empresas</div>
+<h2>Liderazgo y gestión del estrés</h2>
+<strong>Presencial · 6 sesiones de 60 minutos · 6 horas en total</strong>
+<p>El líder y los supervisores trabajan en paralelo. Marti combina coaching profesional, herramientas de Combat Mindset y principios de responsabilidad compartida y liderazgo de <em>Extreme Ownership</em>.</p>
+<figure><img src={foto0.src} alt="Marti junto a cuatro integrantes del equipo de ingeniería" width="1080" height="752" style="height:auto">
+<figcaption>Capacitación con el equipo de ingeniería de Technosteel.</figcaption></figure></div>
+<div><details open><summary>3 sesiones individuales con el líder</summary><ol>
+<li><b>Estilo de liderazgo.</b> Identifica qué situaciones generan presión y cuándo el estrés te impulsa o te dificulta actuar.</li>
+<li><b>Comunicación y regulación emocional.</b> Practica cómo dar retroalimentación, delegar y afrontar conversaciones difíciles.</li>
+<li><b>Decisiones bajo presión.</b> Ordena las prioridades y define cómo coordinar al equipo.</li></ol></details>
+<details><summary>3 sesiones con los supervisores</summary><ol>
+<li><b>Confianza y responsabilidad.</b> Identifiquen qué conductas facilitan el trabajo conjunto y qué puede cambiar cada persona.</li>
+<li><b>Coordinación.</b> Practiquen la escucha activa y acuerden cómo resolver diferencias entre supervisores.</li>
+<li><b>Estrés colectivo.</b> Reconozcan cómo responde el grupo a la presión y prueben técnicas de regulación entre actividades.</li></ol></details>
+<details><summary>Confidencialidad y cierre</summary><p>Las necesidades comunes del grupo pueden orientar el trabajo con el líder sin atribuir comentarios a nadie. Al cierre, Marti entrega una síntesis general y recomendaciones para seguir trabajando.</p></details>
+<p>¿Qué situación quieres abordar con tu equipo?</p>
+<a class="btn" href="#contacto">Consultar por el programa <i>↓</i></a></div></section>

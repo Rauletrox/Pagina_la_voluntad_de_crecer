@@ -1,0 +1,15 @@
+---
+import etapaMilitar from "../../img/marti_y_bruce.jpeg";
+import {Image, getImage} from "astro:assets";
+import original0 from "../../img/marti_sepulveda_entero.jpeg";
+const foto0 = await getImage({src: original0, width: Math.min(1200,original0.width),format:"webp",quality:88});
+---
+<section class="split" id="marti">
+<div class="retratos">
+  <img src={foto0.src} alt="Marti Sepúlveda Olivares" loading="lazy">
+  <Image src={etapaMilitar} width={720} format="webp" quality={88}
+    alt="Marti con uniforme de la Fuerza Aérea de Chile junto a un acompañante" />
+</div>
+<div><div class="tag">Tu coach</div><h2>Marti Sepúlveda Olivares</h2>
+<p>Oficial en retiro de la Fuerza Aérea de Chile, Marti cuenta con más de 20 años de experiencia en liderazgo de equipos multidisciplinarios, seguridad y gestión de información crítica.</p>
+<p>Hoy trabaja como coach independiente. Cuenta con certificaciones del Centro Next Level e IAC-Masteries Practitioner y formación en liderazgo de equipos por la Pontificia Universidad Católica de Valparaíso.</p></div></section>

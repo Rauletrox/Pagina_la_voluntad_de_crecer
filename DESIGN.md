@@ -1,0 +1,1 @@
+Portada de captación. Usar el círculo rojo y la caligrafía originales del logo rectangular sobre carbón, con la insignia circular en la cabecera. Mantener alto contraste, titulares condensados y un recorrido desde los cuatro pilares hasta la consulta.

@@ -1,0 +1,1 @@
+La Voluntad de Vencer es el proyecto independiente de Marti Sepúlveda Olivares. La web presenta Combat Mindset y facilita consultas de empresas, particulares, deportistas, militares y policías. Pendientes de validar los servicios y textos del método.

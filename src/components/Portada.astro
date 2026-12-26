@@ -1,0 +1,12 @@
+---
+import {getImage} from "astro:assets";
+import original0 from "../../img/logotipo_rectangular.png";
+const foto0 = await getImage({src: original0, width: Math.min(1800,original0.width),format:"webp",quality:88});
+---
+<section class="hero">
+<img class="art" src={foto0.src} alt="">
+<div class="tag">Coaching de alto rendimiento</div>
+<h1>LA VOLUNTAD DE<span class="word"><img src={foto0.src} alt="Vencer"></span></h1>
+<p>Entrena tu capacidad de liderar y tomar decisiones bajo presión con Marti Sepúlveda Olivares.</p>
+<a class="btn" href="#metodo">Descubre Combat Mindset <i>↓</i></a>
+</section>
