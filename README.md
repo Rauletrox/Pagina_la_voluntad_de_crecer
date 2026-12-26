@@ -76,44 +76,28 @@ Para un alojamiento estático con integración de GitHub, usa la raíz del repos
 
 ## 6. Guardar el código en GitHub
 
-Esta parte es opcional. El proyecto se creó localmente y aún no tiene repositorio Git. Para conservar las fotografías originales en privado, crea un repositorio privado vacío en GitHub, sin inicializar archivos. Instala Git e inicia sesión cuando GitHub lo solicite. Desde la raíz del proyecto, ejecuta lo siguiente.
+El proyecto ya está vinculado a [Rauletrox/Pagina_la_voluntad_de_crecer](https://github.com/Rauletrox/Pagina_la_voluntad_de_crecer) en la rama `main`. Para subir la configuración inicial de la demo, revisa primero los cambios.
 
 ```bash
-git init -b main
-git add .gitignore README.md package.json package-lock.json tsconfig.json src img
 git status
+git add astro.config.mjs .github/workflows/deploy.yml README.md
+git diff --cached
+git commit -m "Preparar demo de Astro en GitHub Pages"
+git push origin main
 ```
 
-Revisa la lista antes de continuar. Se incluyen las imágenes originales y se dejan fuera las capturas y la maqueta HTML. Sustituye USUARIO y REPOSITORIO por los datos reales.
+## 7. Mostrar la demo en GitHub Pages
 
-```bash
-git commit -m "Crear sitio de La Voluntad de Vencer con Astro"
-git remote add origin https://github.com/USUARIO/REPOSITORIO.git
-git push -u origin main
-```
+1. Antes de hacer público el repositorio, revisa el historial, las fotografías originales y los datos de contacto. Cualquier persona podrá copiarlos. Volver a privado no elimina las copias externas.
+2. En [Settings → General](https://github.com/Rauletrox/Pagina_la_voluntad_de_crecer/settings), abre **Danger Zone → Change repository visibility** y selecciona público si decides compartirlo.
+3. En [Settings → Pages](https://github.com/Rauletrox/Pagina_la_voluntad_de_crecer/settings/pages), elige **GitHub Actions** como origen. El flujo ya existe en el proyecto.
+4. En [Actions](https://github.com/Rauletrox/Pagina_la_voluntad_de_crecer/actions), selecciona **Demo en GitHub Pages → Run workflow → main** y confirma. Usa este paso cada vez que vuelvas a habilitar Pages. Los nuevos pushes a main mientras el repositorio sea público también activan el flujo.
+5. Cuando terminen build y deploy, abre [la demo](https://rauletrox.github.io/Pagina_la_voluntad_de_crecer/). Comprueba las fotos, los desplegables y WhatsApp.
+6. Al terminar, vuelve a **Settings → General → Danger Zone** y cambia la visibilidad a privada. En GitHub Free esto retira el sitio. Comprueba la URL en una ventana privada.
 
-Subir el código a GitHub y publicar la web son pasos independientes.
+El flujo publica únicamente `dist/`. Para simular sus rutas en macOS ejecuta `PAGES_DEMO=true npm run build` y luego `PAGES_DEMO=true npm run preview`. El desarrollo habitual sigue en la raíz. Si renombras el repositorio, actualiza `base` en `astro.config.mjs`.
 
-## 7. Compatibilidad con GitHub Pages
-
-La salida estática es compatible técnicamente. GitHub limita el uso de Pages como alojamiento gratuito para operar negocios en línea o sitios cuya finalidad principal sea facilitar transacciones comerciales. Para esta web de captación de clientes recomiendo guardar el código en GitHub y elegir un alojamiento que admita el uso comercial previsto.
-
-Si se utiliza Pages para una presentación de proyecto permitida, sigue la [guía oficial de Astro](https://docs.astro.build/en/guides/deploy/github/) y las [condiciones de GitHub Pages](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#pages). Estos pasos no se han aplicado al proyecto local.
-
-1. Para una URL del tipo `https://USUARIO.github.io/REPOSITORIO/`, crea `astro.config.mjs` en la raíz con el ejemplo siguiente. Sustituye ambos marcadores y conserva la capitalización del repositorio.
-
-   ```js
-   import { defineConfig } from 'astro/config';
-
-   export default defineConfig({
-     site: 'https://USUARIO.github.io',
-     base: '/REPOSITORIO',
-   });
-   ```
-
-2. Si el sitio se sirve en la raíz de un dominio propio o en `https://USUARIO.github.io/`, usa esa dirección en `site` y omite `base`.
-3. Crea `.github/workflows/deploy.yml` con el flujo oficial enlazado arriba. Comprueba que la rama sea `main`. En GitHub abre **Settings → Pages → Build and deployment → Source** y selecciona **GitHub Actions**.
-4. Añade ambos archivos con `git add astro.config.mjs .github/workflows/deploy.yml`, crea un commit y ejecuta `git push`. Revisa el resultado en **Actions** y comprueba las imágenes y los estilos en la URL publicada.
+Reserva Pages para la demostración y revisa las [condiciones de uso](https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features#pages) antes de elegir el alojamiento comercial.
 
 ## 8. Problemas frecuentes
 
